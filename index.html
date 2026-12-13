@@ -536,7 +536,7 @@ function render(){
       const people = getAssigned(week, r);
       return (Array.isArray(people) ? people : people ? [people] : []).map(p=>{
         const mine=sel===p;
-        return `<span class="person-pill${mine?' mine':''}" title="${r}">${roleIcon(r)}${p}</span>`;
+        return `<span class="person-pill${mine?' mine':''}" title="${roleLabel(r)}">${roleIcon(r)}${p}</span>`;
       });
     }).join('');
 
@@ -689,7 +689,7 @@ async function openSwap(e,wi,role,cur){
   e.stopPropagation();
   swapCtx={wi,role,cur};
   const week=schedule[wi];
-  document.getElementById('swapInfo').innerHTML=`<strong>${esc(week.display)}</strong><br>Swapping <strong>${esc(cur)}</strong> off <strong>${esc(role)}</strong>`;
+  document.getElementById('swapInfo').innerHTML=`<strong>${esc(week.display)}</strong><br>Swapping <strong>${esc(cur)}</strong> off <strong>${esc(roleLabel(role))}</strong>`;
   const list=document.getElementById('swapOptions');
   list.innerHTML='<p style="color:var(--muted);font-size:13px">Checking availability…</p>';
   document.getElementById('swapModal').classList.add('open');
@@ -737,7 +737,7 @@ function renderSwapLog(){
   if(!swapLog.length){ el.innerHTML='<p class="log-empty">No swaps recorded yet.</p>'; return; }
   el.innerHTML=swapLog.map(s=>`<div class="log-entry">
     <span class="log-date">${s.date}</span>
-    <span>${s.role}: <strong style="color:var(--text)">${s.from}</strong> → <strong style="color:var(--accent)">${s.to}</strong>
+    <span>${roleLabel(s.role)}: <strong style="color:var(--text)">${s.from}</strong> → <strong style="color:var(--accent)">${s.to}</strong>
     <span style="color:var(--border);margin-left:4px">${s.at}</span></span>
   </div>`).join('');
 }
